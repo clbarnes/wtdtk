@@ -30,3 +30,6 @@ doc docdir='doc/html':
 doc-view:
     just doc
     uv run python -m webbrowser "file://{{ justfile_directory() }}/doc/html/index.html"
+
+repl:
+    uv run --with ipython --all-extras --all-groups ipython

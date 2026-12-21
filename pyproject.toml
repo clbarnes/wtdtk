@@ -3,12 +3,15 @@ name = "wtdtk"
 version = "0.1.0"
 description = "Implementation of Wellcome Tech Dev naming conventions for tissue samples."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
 
 [build-system]
 requires = ["uv-build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["wtdtk", "wtdtk_convert"]
 
 [dependency-groups]
 dev = [
@@ -18,13 +21,32 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.16.8",
     "rust-just>=1.58.0",
+    "wtdtk[convert]",
 ]
 doc = [
     "pdoc>=16.0.0",
 ]
 
 [project.scripts]
-validate_sections = "wtdtk.section_table:validate_sections_csv_cli"
+wtd_validate_sections = "wtdtk.section_table:validate_sections_csv_cli"
+wtd_upload = "wtdtk_convert.cli:upload_directory_cli"
+
+[project.optional-dependencies]
+convert = [
+    "bioio>=4.0.2",
+    "bioio-bioformats>=3.0.0",
+    "bioio-czi>=5.0.2",
+    "bioio-lif>=3.2.2",
+    "bioio-ome-tiff>=2.0.2",
+    "dask[array]>=2026.11.0",
+    "obstore>=0.12.1",
+    "ome-zarr",
+    "pandas>=3.1.2",
+    "rich>=15.0.0",
+    "scanpy>=1.12.6",
+    "scikit-image>=0.26.0",
+    "scipy>=1.18.1",
+]
 
 [tool.pydoclint]
 arg-type-hints-in-docstring = false
@@ -39,3 +61,6 @@ lint.external = [
     "DOC", # pydoclint
     "D",   # pydocstyle
 ]
+
+[tool.uv.sources]
+ome-zarr = { git = "https://github.com/ome/ome-zarr-py" }
