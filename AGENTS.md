@@ -1,5 +1,9 @@
 # Agents
 
+## Goals
+
+- The `wtdtk_convert` package is intended to productize the scripts and notebooks found at <https://github.com/German-BioImaging/maddys-techdev-conversion>, so that researchers can convert and upload their data directly rather than needing to upload it to globus for a research software engineer to download, convert, and upload
+
 ## Validation
 
 - Run `prek run --all-files` regularly to catch any linting issues

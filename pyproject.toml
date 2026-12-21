@@ -3,7 +3,7 @@ name = "wtdtk"
 version = "0.1.0"
 description = "Implementation of Wellcome Tech Dev naming conventions for tissue samples."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
 
 [build-system]
@@ -21,7 +21,7 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.16.8",
     "rust-just>=1.58.0",
-    "wtdtk[convert]"
+    "wtdtk[convert]",
 ]
 doc = [
     "pdoc>=16.0.0",
@@ -33,9 +33,19 @@ wtd_upload = "wtdtk_convert.cli:upload_directory_cli"
 
 [project.optional-dependencies]
 convert = [
+    "bioio>=4.0.2",
+    "bioio-bioformats>=3.0.0",
+    "bioio-czi>=5.0.2",
+    "bioio-lif>=3.2.2",
+    "bioio-ome-tiff>=2.0.2",
+    "dask[array]>=2026.11.0",
     "obstore>=0.12.1",
-    "ome-zarr>=0.16.0",
+    "ome-zarr",
+    "pandas>=3.1.2",
     "rich>=15.0.0",
+    "scanpy>=1.12.6",
+    "scikit-image>=0.26.0",
+    "scipy>=1.18.1",
 ]
 
 [tool.pydoclint]
@@ -51,3 +61,6 @@ lint.external = [
     "DOC", # pydoclint
     "D",   # pydocstyle
 ]
+
+[tool.uv.sources]
+ome-zarr = { git = "https://github.com/ome/ome-zarr-py" }

@@ -2,7 +2,7 @@ import logging
 from argparse import ArgumentParser
 from pathlib import Path
 
-from .util import (
+from .remote import (
     GERBI_S3_ACCESS_KEY_ID_VAR,
     GERBI_S3_BASE_PREFIX,
     GERBI_S3_SECRET_ACCESS_KEY_VAR,
